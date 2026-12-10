@@ -1,0 +1,211 @@
+/* Universal Send — theme for GTK 3 on Cinnamon.
+ *
+ * Design goals: native Cinnamon look, compact spacing, rounded cards, no
+ * animation, no gradients, no shadows heavier than a hairline.  Everything here
+ * is a small number of class rules so start-up parses fast on an i5-4210U.
+ *
+ * Colours are expressed with GTK's alpha() over the theme's own foreground so
+ * the window follows both light and dark Cinnamon themes automatically.
+ */
+
+.usend-window {
+    background-color: @theme_bg_color;
+}
+
+/* Header -------------------------------------------------------------- */
+
+.usend-header {
+    padding: 14px 18px 10px 18px;
+}
+
+.usend-title {
+    font-size: 1.28em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.usend-subtitle {
+    font-size: 0.86em;
+    opacity: 0.62;
+}
+
+/* Selection pill ------------------------------------------------------- */
+
+.usend-selection {
+    background-color: alpha(currentColor, 0.055);
+    border: 1px solid alpha(currentColor, 0.09);
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.usend-selection-icon {
+    opacity: 0.7;
+}
+
+/* Cards ---------------------------------------------------------------- */
+
+.usend-card {
+    background-color: @theme_base_color;
+    border: 1px solid alpha(currentColor, 0.10);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.usend-card:hover {
+    border-color: alpha(currentColor, 0.18);
+}
+
+.usend-section-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    opacity: 0.5;
+    margin: 14px 4px 6px 4px;
+}
+
+/* Destination rows ----------------------------------------------------- */
+
+.usend-row {
+    background-color: transparent;
+    border: none;
+    border-radius: 9px;
+    padding: 7px 9px;
+}
+
+.usend-row:hover {
+    background-color: alpha(currentColor, 0.07);
+}
+
+.usend-row:active {
+    background-color: alpha(currentColor, 0.12);
+}
+
+.usend-row-name {
+    font-weight: 600;
+    font-size: 0.97em;
+}
+
+.usend-row-sub {
+    font-size: 0.82em;
+    opacity: 0.58;
+}
+
+.usend-row:disabled .usend-row-name,
+.usend-row:disabled .usend-row-sub {
+    opacity: 0.38;
+}
+
+/* Icon tile ------------------------------------------------------------ */
+
+.usend-tile {
+    background-color: alpha(currentColor, 0.07);
+    border-radius: 9px;
+    padding: 6px;
+}
+
+/* Status pill ---------------------------------------------------------- */
+
+.usend-pill {
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 0.74em;
+    font-weight: 600;
+}
+
+.usend-pill-quick {
+    background-color: alpha(@theme_selected_bg_color, 0.16);
+    color: @theme_selected_bg_color;
+}
+
+.usend-pill-warn {
+    background-color: alpha(#f5a623, 0.18);
+    color: #b26a00;
+}
+
+.usend-pill-off {
+    background-color: alpha(currentColor, 0.08);
+    opacity: 0.7;
+}
+
+/* Empty state ---------------------------------------------------------- */
+
+.usend-empty {
+    padding: 26px 18px;
+    opacity: 0.6;
+}
+
+/* Settings sidebar ----------------------------------------------------- */
+
+.usend-nav {
+    background-color: alpha(currentColor, 0.045);
+    border-right: 1px solid alpha(currentColor, 0.08);
+    padding: 10px 8px;
+}
+
+.usend-nav-row {
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.93em;
+}
+
+.usend-nav-row:checked {
+    background-color: alpha(@theme_selected_bg_color, 0.20);
+    color: @theme_selected_bg_color;
+    font-weight: 600;
+}
+
+/* Search --------------------------------------------------------------- */
+
+.usend-search {
+    border-radius: 9px;
+}
+
+/* Drag handle ---------------------------------------------------------- */
+
+.usend-handle {
+    opacity: 0.28;
+}
+
+.usend-handle:hover {
+    opacity: 0.55;
+}
+
+/* Drop indicator ------------------------------------------------------- */
+
+.usend-drop-above {
+    box-shadow: inset 0 2px 0 0 @theme_selected_bg_color;
+}
+
+.usend-drop-below {
+    box-shadow: inset 0 -2px 0 0 @theme_selected_bg_color;
+}
+
+/* Toolbar strip -------------------------------------------------------- */
+
+.usend-toolbar {
+    padding: 6px 12px;
+    border-top: 1px solid alpha(currentColor, 0.08);
+}
+
+button.usend-flat {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 5px 9px;
+    border-radius: 8px;
+}
+
+button.usend-flat:hover {
+    background-color: alpha(currentColor, 0.08);
+}
+
+/* Scroll areas --------------------------------------------------------- */
+
+.usend-scroll {
+    background: transparent;
+}
+
+.usend-scroll undershoot.top,
+.usend-scroll undershoot.bottom {
+    background: none;
+}

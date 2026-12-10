@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Universal Send launcher.
+
+Resolves the program root without relying on the caller's working directory,
+so a Nemo action can invoke it from anywhere.
+"""
+import os
+import sys
+
+_here = os.path.dirname(os.path.realpath(__file__))
+_root = os.path.dirname(_here)
+if _root not in sys.path:
+    sys.path.insert(0, _root)
+
+from usend.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())

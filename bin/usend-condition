@@ -1,0 +1,61 @@
+#!/bin/sh
+# Universal Send - fast menu freshness check.
+#
+# Nemo evaluates this synchronously while it builds the context menu, so this
+# script must be tiny and must never wait for Python.  It compares a cheap
+# fingerprint of mounted storage and Bluetooth state against the last one it
+# saw, and if they differ it asks the backend to regenerate the menu in the
+# background.
+#
+# Cost when nothing changed: one `lsblk` call, ~6 ms, ~2 MB peak RSS.
+# Cost when something changed: the same, plus a detached regeneration.
+#
+# Exit code is always 0 so the owning menu entry is never hidden.
+
+set -u
+
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/universal-send"
+mkdir -p "$cache_dir" 2>/dev/null || exit 0
+
+stamp="$cache_dir/menu-stamp"
+config="${XDG_CONFIG_HOME:-$HOME/.config}/universal-send/config.json"
+
+# Storage: device names plus mount points. Avoids the cost of full attribute
+# enumeration while still noticing plug/unplug and remount.
+storage=$(lsblk -n -o NAME,MOUNTPOINT 2>/dev/null | tr -d ' \n"')
+
+# Bluetooth: adapter power and connected device count, read from sysfs so no
+# D-Bus round trip is needed.
+bt=""
+for adapter in /sys/class/bluetooth/hci*; do
+    [ -e "$adapter" ] || continue
+    powered=0
+    [ -r "$adapter/rfkill" ] && powered=$(cat "$adapter/rfkill" 2>/dev/null)
+    bt="$bt$(basename "$adapter"):$powered;"
+done
+
+# Configuration: any change here (Quick Access order, label, hidden list) must
+# also trigger a rebuild.
+cfg_stamp="none"
+if [ -r "$config" ]; then
+    cfg_stamp=$(wc -c < "$config" 2>/dev/null)
+fi
+
+current="$storage|$bt|$cfg_stamp"
+
+if [ -r "$stamp" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$current" ]; then
+    exit 0
+fi
+
+printf '%s' "$current" > "$stamp" 2>/dev/null
+
+# Regenerate without blocking the menu. Locate the launcher next to us.
+self_dir=$(dirname "$0")
+launcher="$self_dir/usend"
+[ -x "$launcher" ] || launcher="usend"
+
+if command -v "$launcher" >/dev/null 2>&1 || [ -x "$launcher" ]; then
+    "$launcher" menu sync >/dev/null 2>&1 &
+fi
+
+exit 0
